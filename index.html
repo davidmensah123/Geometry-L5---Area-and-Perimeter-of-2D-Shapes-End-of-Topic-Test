@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Mathematics Test - Area and Perimeter of 2D Shapes</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Single Straight-Line Question Style stretched across full width */
+        .straight-line-question {
+            white-space: nowrap !important;
+            overflow-x: auto !important;
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding-bottom: 6px !important;
+        }
+        .straight-line-question *, 
+        .straight-line-question mjx-container, 
+        .straight-line-question mjx-math, 
+        .straight-line-question span {
+            white-space: nowrap !important;
+            display: inline-block !important;
+            vertical-align: middle !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
+
+    <header class="bg-slate-900 text-white shadow-md border-b-4 border-emerald-500 py-4 px-6 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-500 text-slate-900 p-2 rounded-xl font-bold text-xl flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-vector-square text-lg text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-md md:text-lg font-extrabold tracking-tight">GCSE Mathematics Test</h1>
+                    <p class="text-xs text-slate-400 font-medium">Topic: Area and Perimeter of 2D Shapes</p>
+                </div>
+            </div>
+            
+            <!-- Live Timer Bar -->
+            <div id="live-info-bar" class="flex items-center space-x-4 md:space-x-6">
+                <div id="timer-box" class="flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300">
+                    <i id="timer-icon" class="fa-regular fa-clock text-emerald-400 text-lg"></i>
+                    <span id="timer-text" class="font-mono font-bold text-sm md:text-lg text-emerald-400">15:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+        
+        <!-- Results Diagnostic Suite (Appears after test submission) -->
+        <section id="results-screen" class="hidden space-y-6">
+            <!-- Diagnostic Report Certificate -->
+            <div class="bg-slate-900 rounded-3xl text-white shadow-xl border border-slate-800 overflow-hidden relative">
+                <div class="absolute -right-12 -top-12 text-slate-800 text-9xl opacity-20 pointer-events-none transform rotate-12">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                
+                <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+                    <!-- Score Display -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center text-center">
+                        <div class="relative w-36 h-36 flex items-center justify-center bg-slate-800 rounded-full border-4 border-emerald-500 shadow-inner">
+                            <div class="text-center">
+                                <span id="final-marks-display" class="text-3xl md:text-4xl font-black text-emerald-400">0/10</span>
+                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Marks Scored</p>
+                                <span id="final-percentage-display" class="text-[10px] font-bold text-white bg-slate-700 px-2 py-0.5 rounded-full mt-1.5 inline-block">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grade Outcome -->
+                    <div class="lg:col-span-5 space-y-2 text-center lg:text-left">
+                        <span class="text-[10px] font-extrabold tracking-widest text-emerald-400 uppercase">Assessment Completed</span>
+                        <h2 class="text-xl md:text-2xl font-black text-white">Your Certificate of Outcome</h2>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mt-1">
+                            <div id="grade-badge" class="px-5 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-xl rounded-xl shadow-md border border-emerald-500 flex items-center justify-center min-w-[100px] tracking-wide">
+                                GRADE U
+                            </div>
+                            <div class="text-xs text-slate-300 text-center sm:text-left">
+                                <p class="text-[10px] text-slate-400">Date: <span id="cert-exam-date">---</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostics Metrics -->
+                    <div class="lg:col-span-3 bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-2.5">
+                        <h4 class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Exam Statistics</h4>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] font-bold">
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Correct Qs</span>
+                                <span id="stat-correct-count" class="font-extrabold text-emerald-400 text-xs">0 / 10</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Time Taken</span>
+                                <span id="stat-time-taken" class="font-extrabold text-amber-400 text-xs">0m 0s</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Non-Calculator</span>
+                                <span id="stat-sub-noncalc" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Calculator</span>
+                                <span id="stat-sub-calc" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Examiner's Diagnostic Report Section -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-500"><i class="fa-solid fa-pen-nib text-sm"></i></span>
+                        <h3 class="font-black text-slate-800 uppercase tracking-tight text-xs">GCSE Examiner's Diagnostic Analysis</h3>
+                    </div>
+                    <span class="text-[9px] bg-slate-200 text-slate-600 px-2.5 py-1 rounded font-extrabold uppercase">Feedback Report</span>
+                </div>
+                
+                <div class="p-6 space-y-6">
+                    <div class="border-l-4 border-emerald-500 pl-4 py-0.5">
+                        <h4 class="font-extrabold text-slate-800 text-sm">Examiner's Assessment Summary</h4>
+                        <p id="examiner-summary-text" class="text-slate-600 text-xs leading-relaxed mt-1">
+                            <!-- Dynamic summary text -->
+                        </p>
+                    </div>
+
+                    <!-- Strengths and Weaknesses -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                            <h4 class="font-black text-emerald-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-emerald-100 text-emerald-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-check"></i></span>
+                                Core Strengths Identified
+                            </h4>
+                            <ul id="examiner-strengths-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium">
+                                <!-- Dynamic strengths list -->
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100">
+                            <h4 class="font-black text-amber-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-amber-100 text-amber-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-exclamation"></i></span>
+                                Targets for Improvement
+                            </h4>
+                            <ul id="examiner-improvements-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium">
+                                <!-- Dynamic improvement list -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Restart Test Button -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-xs text-emerald-400">Aiming for Grade 9 Mastery?</h4>
+                            <p class="text-[10px] text-slate-300 mt-0.5">Retake this assessment to consolidate sector arc perimeters, exact circle areas, trigonometric rhombus calculations, and algebraic area proofs.</p>
+                        </div>
+                        <button id="retake-test-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition duration-200 whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Retake Examination
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- LEFT COLUMN: Navigation Map & Reference Sidebar -->
+            <aside class="lg:col-span-4 space-y-6 flex flex-col lg:sticky lg:top-24 h-fit">
+                
+                <!-- Exam Navigator Card -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <span class="text-xs font-black text-slate-700 uppercase tracking-wider">Scroll Navigation Map</span>
+                        <span id="answered-badge" class="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-extrabold">0 / 10 Done</span>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div id="exam-progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Question Grid Map -->
+                    <div class="grid grid-cols-5 gap-2" id="navigator-grid">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+
+                    <!-- Navigator Legend -->
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-y-2 justify-between text-[10px] text-slate-500 font-bold">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unseen</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Flagged</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></span> Complete</span>
+                    </div>
+                </section>
+
+                <!-- Grade Boundaries Info Box -->
+                <section class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <button id="toggle-boundaries-btn" class="w-full bg-slate-50 px-4 py-3 text-left font-black text-slate-700 flex justify-between items-center hover:bg-slate-100 transition">
+                        <span class="text-xs uppercase tracking-wider"><i class="fa-solid fa-circle-info mr-2 text-emerald-600"></i>Official Grade Boundaries</span>
+                        <i id="boundaries-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div id="boundaries-table" class="hidden p-4 bg-slate-50 grid grid-cols-5 gap-1.5 text-center text-[10px] font-bold border-t border-slate-100">
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&lt;15%<br><span class="text-xs font-black text-red-600">U</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">15-20%<br><span class="text-xs font-black text-orange-600">1</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">20-30%<br><span class="text-xs font-black text-amber-600">2</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">30-40%<br><span class="text-xs font-black text-yellow-600">3</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">40-50%<br><span class="text-xs font-black text-green-500">4</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">50-55%<br><span class="text-xs font-black text-emerald-600">5</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">55-65%<br><span class="text-xs font-black text-teal-600">6</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">65-75%<br><span class="text-xs font-black text-blue-600">7</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">75-80%<br><span class="text-xs font-black text-indigo-600">8</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&gt;80%<br><span class="text-xs font-black text-purple-700">9</span></div>
+                    </div>
+                </section>
+
+                <!-- Area & Perimeter Formula Reference Cheat Sheet -->
+                <section class="bg-slate-900 text-slate-300 rounded-2xl p-5 border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h4 class="font-extrabold text-white text-xs uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark text-emerald-400"></i>
+                            2D Formula Cheat Sheet
+                        </h4>
+                        <span class="text-[9px] bg-emerald-500/20 text-emerald-300 font-extrabold px-2 py-0.5 rounded-md border border-emerald-500/30">Quick Guide</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-1 text-emerald-400 text-xs"></i> Basic Polygons & Circles
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p><strong>Trapezium:</strong> \(\text{Area} = \frac{1}{2}(a + b)h\)</p>
+                                <p><strong>Circle Area:</strong> \(\text{Area} = \pi r^2\)</p>
+                                <p><strong>Circumference:</strong> \(C = 2\pi r = \pi d\)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-2 text-sky-400 text-xs"></i> Sectors & Trigonometry
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p><strong>Sector Area:</strong> \(\frac{\theta}{360} \times \pi r^2\)</p>
+                                <p><strong>Arc Length:</strong> \(\frac{\theta}{360} \times 2\pi r\)</p>
+                                <p><strong>Triangle Area:</strong> \(\frac{1}{2}ab\sin(C)\)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-3 text-amber-400 text-xs"></i> Similar Shapes
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p><strong>Length Scale Factor:</strong> \(k = \frac{\text{Perimeter}_B}{\text{Perimeter}_A}\)</p>
+                                <p><strong>Area Scale Factor:</strong> \(k^2 = \frac{\text{Area}_B}{\text{Area}_A}\)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- RIGHT COLUMN: Questions and Action Banner -->
+            <article class="lg:col-span-8 space-y-6">
+                
+                <!-- Dynamic Questions Container -->
+                <div id="questions-list-container" class="space-y-6">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+
+                <!-- Test Finalization Area -->
+                <div id="submit-action-banner" class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-100 p-6 rounded-2xl border border-slate-200">
+                    <div>
+                        <h4 class="font-black text-slate-800 text-sm">Finished checking all questions?</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Double check flagged or skipped questions using the map on the left before submitting.</p>
+                    </div>
+                    <button id="submit-exam-btn" class="w-full sm:w-auto px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-md shadow-emerald-600/15">
+                        <i class="fa-solid fa-paper-plane"></i> Finalize Paper & Grade
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-[10px]">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 font-medium">
+            <p>&copy; STEMATRIX EDUCATION - GCSE MATHEMATICS HIGHER TIER</p>
+        </div>
+    </footer>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl p-5 border border-slate-200 transform transition-all duration-300 ease-out space-y-4" id="modal-content">
+            <div class="flex items-center space-x-3 text-amber-500">
+                <span class="text-2xl"><i class="fa-solid fa-circle-exclamation"></i></span>
+                <h3 id="modal-title" class="text-sm font-black text-slate-900">Confirm Submission</h3>
+            </div>
+            <p id="modal-message" class="text-xs text-slate-600 leading-relaxed">
+                Are you sure you want to finalize your exam? Your responses will be marked immediately according to official GCSE grade boundaries.
+            </p>
+            <div class="flex justify-end space-x-2 pt-1">
+                <button id="modal-cancel-btn" class="px-3 py-2 text-slate-500 font-bold hover:bg-slate-100 rounded-lg text-xs transition">Cancel</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 bg-emerald-600 text-white font-extrabold hover:bg-emerald-700 rounded-lg text-xs transition shadow-md shadow-emerald-600/10">Submit Paper</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // High-Precision Vector SVG Diagrams matching each 2D shape question
+        const svgDiagrams = {
+            q1: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Trapezium ABCD with algebraic side lengths -->
+                <!-- A(130,40), B(270,40), C(330,140), D(70,140) -->
+                <polygon points="130,40 270,40 330,140 70,140" fill="none" stroke="#10b981" stroke-width="3"/>
+                <!-- Perpendicular Height Line -->
+                <line x1="130" y1="40" x2="130" y2="140" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,4"/>
+                <polyline points="130,130 140,130 140,140" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                
+                <!-- Parallel Side Arrows -->
+                <path d="M 195 40 L 205 35 L 195 30" fill="none" stroke="#10b981" stroke-width="2"/>
+                <path d="M 195 140 L 205 135 L 195 130" fill="none" stroke="#10b981" stroke-width="2"/>
+
+                <!-- Labels -->
+                <rect x="175" y="18" width="50" height="18" rx="4" fill="#1e293b"/>
+                <text x="200" y="31" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">(x + 2) cm</text>
+
+                <rect x="170" y="148" width="60" height="18" rx="4" fill="#1e293b"/>
+                <text x="200" y="161" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">(3x - 4) cm</text>
+
+                <rect x="85" y="82" width="40" height="18" rx="4" fill="#1e293b"/>
+                <text x="105" y="95" fill="#f472b6" font-size="11" font-weight="bold" text-anchor="middle">h = x</text>
+
+                <text x="200" y="95" fill="#a5b4fc" font-size="12" font-weight="bold" text-anchor="middle">Area = 36 cm²</text>
+            </svg>`,
+
+            q2: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Square with 4 quarter circles in corners -->
+                <!-- Square centered at (200, 90), width=140, height=140 => TopLeft(130,20) -->
+                <rect x="130" y="20" width="140" height="140" fill="none" stroke="#64748b" stroke-width="2"/>
+                
+                <!-- Shaded central area path -->
+                <path d="M 200,20 A 70,70 0 0,1 270,90 A 70,70 0 0,1 200,160 A 70,70 0 0,1 130,90 A 70,70 0 0,1 200,20 Z" fill="#047857" opacity="0.4"/>
+                
+                <!-- 4 Quarter Circle Arcs -->
+                <path d="M 200,20 A 70,70 0 0,0 130,90" fill="none" stroke="#10b981" stroke-width="3"/>
+                <path d="M 200,20 A 70,70 0 0,1 270,90" fill="none" stroke="#10b981" stroke-width="3"/>
+                <path d="M 130,90 A 70,70 0 0,0 200,160" fill="none" stroke="#10b981" stroke-width="3"/>
+                <path d="M 270,90 A 70,70 0 0,1 200,160" fill="none" stroke="#10b981" stroke-width="3"/>
+
+                <!-- Side Length Indicator -->
+                <text x="200" y="175" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">Side = 20 cm</text>
+                <text x="200" y="95" fill="#f472b6" font-size="11" font-weight="bold" text-anchor="middle">Shaded Perimeter = ?</text>
+            </svg>`,
+
+            q3: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Sector strip / annular sector -->
+                <!-- Center at (200, 160), r1=60, r2=120, angle 150 deg (-15 deg to 165 deg from x-axis) -->
+                <!-- Angle 150 deg centered upwards: -165 to -15 deg relative to top horizontal -->
+                <path d="M 140,43 A 120,120 0 0,1 260,43 L 240,82 A 60,60 0 0,0 160,82 Z" fill="#047857" opacity="0.3" stroke="#10b981" stroke-width="2.5"/>
+                
+                <!-- Center point -->
+                <circle cx="200" cy="140" r="3" fill="#fbbf24"/>
+                <text x="200" y="155" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Center O</text>
+
+                <!-- Dashed Radius Lines to center -->
+                <line x1="200" y1="140" x2="140" y2="43" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <line x1="200" y1="140" x2="260" y2="43" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+                <!-- Angle Arc at Center -->
+                <path d="M 185,115 A 25,25 0 0,1 215,115" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                <text x="200" y="110" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">150°</text>
+
+                <!-- Radii labels -->
+                <text x="135" y="70" fill="#a5b4fc" font-size="10" font-weight="bold" text-anchor="end">r₁ = 8 cm</text>
+                <text x="115" y="35" fill="#a5b4fc" font-size="10" font-weight="bold" text-anchor="end">r₂ = 12 cm</text>
+                <text x="200" y="30" fill="#f472b6" font-size="11" font-weight="bold" text-anchor="middle">Find Perimeter</text>
+            </svg>`,
+
+            q4: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Two Similar Shapes A and B -->
+                <!-- Shape A (smaller) -->
+                <polygon points="60,60 110,40 140,80 120,120 70,110" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                <text x="100" y="80" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Shape A</text>
+                <text x="100" y="100" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">P = 18 cm</text>
+                <text x="100" y="115" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">Area = 36 cm²</text>
+
+                <!-- Scale Arrow -->
+                <path d="M 160,80 L 210,80" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="185" y="72" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Similar</text>
+
+                <!-- Shape B (larger) -->
+                <polygon points="230,50 313,17 363,83 330,150 247,133" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                <text x="295" y="80" fill="#10b981" font-size="12" font-weight="bold" text-anchor="middle">Shape B</text>
+                <text x="295" y="100" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">P = 30 cm</text>
+                <rect x="260" y="108" width="70" height="18" rx="4" fill="#1e293b"/>
+                <text x="295" y="121" fill="#f472b6" font-size="10" font-weight="bold" text-anchor="middle">Area = ?</text>
+            </svg>`,
+
+            q5: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Rhombus ABCD with side 10cm and angle 60 deg -->
+                <!-- A(90,140), B(190,140), C(240,53.4), D(140,53.4) -->
+                <polygon points="90,140 190,140 240,53.4 140,53.4" fill="none" stroke="#10b981" stroke-width="3"/>
+                
+                <!-- Equal Side Markers -->
+                <line x1="135" y1="140" x2="145" y2="140" stroke="#f43f5e" stroke-width="2.5" transform="rotate(90 140 140)"/>
+                <line x1="210" y1="96.7" x2="220" y2="96.7" stroke="#f43f5e" stroke-width="2.5" transform="rotate(30 215 96.7)"/>
+                <line x1="185" y1="53.4" x2="195" y2="53.4" stroke="#f43f5e" stroke-width="2.5" transform="rotate(90 190 53.4)"/>
+                <line x1="110" y1="96.7" x2="120" y2="96.7" stroke="#f43f5e" stroke-width="2.5" transform="rotate(30 115 96.7)"/>
+
+                <!-- Angle Arc at A (60 deg) -->
+                <path d="M 120,140 A 30,30 0 0,0 105,114" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                <text x="130" y="125" fill="#fbbf24" font-size="11" font-weight="bold">60°</text>
+
+                <!-- Side Length Label -->
+                <text x="140" y="158" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">10 cm</text>
+                
+                <!-- Target Area Label -->
+                <text x="180" y="90" fill="#f472b6" font-size="12" font-weight="bold" text-anchor="middle">Exact Area = ?</text>
+            </svg>`,
+
+            q6: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Running Track: Rectangle with 2 Semi-circles -->
+                <!-- Rectangle from x=120 to x=280, y=40 to y=140 (width=160, height=100) -->
+                <rect x="120" y="40" width="160" height="100" fill="#047857" opacity="0.3" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+                
+                <!-- Track Outer Boundary -->
+                <path d="M 120,40 L 280,40 A 50,50 0 0,1 280,140 L 120,140 A 50,50 0 0,1 120,40 Z" fill="none" stroke="#10b981" stroke-width="3"/>
+
+                <!-- Radius Indicators -->
+                <line x1="120" y1="90" x2="120" y2="40" stroke="#fbbf24" stroke-width="2"/>
+                <circle cx="120" cy="90" r="3" fill="#fbbf24"/>
+                <text x="105" y="70" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="end">r = 35 m</text>
+
+                <!-- Rectangle Length x -->
+                <text x="200" y="32" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">x m</text>
+                <text x="200" y="155" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">Total Perimeter = 400 m</text>
+                <text x="200" y="95" fill="#f472b6" font-size="11" font-weight="bold" text-anchor="middle">Area of Central Rectangle = ?</text>
+            </svg>`,
+
+            q7: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Regular Hexagon with Inscribed Circle -->
+                <!-- Hexagon centered at (200,90), radius R = 70 -->
+                <polygon points="270,90 235,150.6 165,150.6 130,90 165,29.4 235,29.4" fill="#047857" opacity="0.4" stroke="#10b981" stroke-width="3"/>
+                
+                <!-- Inscribed Circle radius r = 70 * sqrt(3)/2 = 60.6 -->
+                <circle cx="200" cy="90" r="60.6" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+
+                <!-- Hexagon side label -->
+                <text x="200" y="22" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">Side = 12 cm</text>
+
+                <!-- Inscribed circle radius line -->
+                <line x1="200" y1="90" x2="200" y2="29.4" stroke="#f472b6" stroke-width="2" stroke-dasharray="3,3"/>
+                <text x="208" y="65" fill="#f472b6" font-size="10" font-weight="bold">r</text>
+
+                <text x="200" y="95" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">Shaded Area = ?</text>
+            </svg>`,
+
+            q8: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Right-Angled Triangle -->
+                <polygon points="40,140 170,140 170,40" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                <polyline points="155,140 155,125 170,125" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="105" y="156" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Base: (2x + 6)</text>
+                <text x="180" y="90" fill="#fbbf24" font-size="10" font-weight="bold">Height: (x - 2)</text>
+
+                <!-- Square -->
+                <rect x="250" y="50" width="90" height="90" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                <text x="295" y="156" fill="#a5b4fc" font-size="10" font-weight="bold" text-anchor="middle">Side: (x + 1)</text>
+
+                <!-- Area comparison note -->
+                <rect x="110" y="12" width="180" height="18" rx="4" fill="#1e293b"/>
+                <text x="200" y="25" fill="#f472b6" font-size="10" font-weight="bold" text-anchor="middle">Area(Square) = Area(Triangle) + 15</text>
+            </svg>`,
+
+            q9: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Badge: Right Triangle + Sector -->
+                <!-- Triangle ABC: B at (120, 130), A at (120, 50), C at (220, 130) -->
+                <!-- Sector ACD centered at A(120,50) with radius AC = 128px, angle 120 deg -->
+                <polygon points="120,50 120,130 220,130" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                <polyline points="120,118 132,118 132,130" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+
+                <text x="105" y="90" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="end">9 cm</text>
+                <text x="170" y="146" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">12 cm</text>
+
+                <!-- Sector Arc CD extending from C -->
+                <path d="M 220,130 A 128,128 0 0,1 30,120 L 120,50 Z" fill="#047857" opacity="0.3" stroke="#10b981" stroke-width="2.5"/>
+
+                <!-- Sector Angle Label -->
+                <path d="M 120,80 A 30,30 0 0,1 95,65" fill="none" stroke="#f472b6" stroke-width="2"/>
+                <text x="80" y="70" fill="#f472b6" font-size="10" font-weight="bold">120°</text>
+
+                <text x="200" y="30" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">Find Badge Total Perimeter</text>
+            </svg>`,
+
+            q10: `<svg viewBox="0 0 400 180" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Cut Wire split into Square and Rectangle -->
+                <!-- Wire bar -->
+                <line x1="40" y1="30" x2="360" y2="30" stroke="#fbbf24" stroke-width="4"/>
+                <circle cx="200" cy="30" r="5" fill="#f43f5e"/>
+                <text x="200" y="20" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">Wire Length = 48 cm</text>
+
+                <!-- Square (from 24cm wire) -->
+                <rect x="70" y="60" width="70" height="70" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                <text x="105" y="100" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Square</text>
+                <text x="105" y="148" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">Perimeter = 24 cm</text>
+
+                <!-- Rectangle (from 24cm wire) -->
+                <rect x="230" y="70" width="100" height="50" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                <text x="280" y="100" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Length = 2y, Width = y</text>
+                <text x="280" y="148" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">Perimeter = 24 cm</text>
+
+                <text x="200" y="172" fill="#f472b6" font-size="11" font-weight="bold" text-anchor="middle">Combined Total Area = ?</text>
+            </svg>`
+        };
+
+        const questions = [
+            {
+                id: 1,
+                topic: "Trapezium Area & Algebraic Equations",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A trapezium has parallel sides of length \\((x + 2)\\text{ cm}\\) and \\((3x - 4)\\text{ cm}\\), and a perpendicular height of \\(x\\text{ cm}\\). Given that its area is \\(36\\text{ cm}^2\\), calculate the value of \\(x\\).",
+                svgKey: "q1",
+                rawOptions: [
+                    { val: "\\(x = 4.5\\)", isCorrect: true },
+                    { val: "\\(x = 4\\)", isCorrect: false },
+                    { val: "\\(x = 5\\)", isCorrect: false },
+                    { val: "\\(x = 6\\)", isCorrect: false }
+                ],
+                tip: "1. Formula for area of trapezium: \\(\\text{Area} = \\frac{1}{2}(a + b)h\\).<br>2. Substitute expressions: \\(\\frac{1}{2}((x + 2) + (3x - 4)) \\times x = 36\\).<br>3. Simplify: \\(\\frac{1}{2}(4x - 2)x = 36 \\implies (2x - 1)x = 36 \\implies 2x^2 - x - 36 = 0\\).<br>4. Factorise: \\((2x - 9)(x + 4) = 0\\). Since length must be positive, \\(x = 4.5\\)."
+            },
+            {
+                id: 2,
+                topic: "Circle Arcs & Composite Shaded Perimeter",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A square of side length \\(20\\text{ cm}\\) contains four identical quarter-circles, one at each corner. Find the perimeter of the shaded central region inside the square in terms of \\(\\pi\\).",
+                svgKey: "q2",
+                rawOptions: [
+                    { val: "\\(20\\pi\\text{ cm}\\)", isCorrect: true },
+                    { val: "\\(10\\pi\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(40\\pi\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(100\\pi\\text{ cm}\\)", isCorrect: false }
+                ],
+                tip: "1. Since the square has side length \\(20\\text{ cm}\\), each of the four identical quarter-circles meeting at the midpoints has radius \\(r = 10\\text{ cm}\\).<br>2. Combining 4 quarter-circles forms 1 full circle of radius \\(10\\text{ cm}\\).<br>3. Circumference \\(= 2\\pi r = 2 \\times \\pi \\times 10 = 20\\pi\\text{ cm}\\)."
+            },
+            {
+                id: 3,
+                topic: "Perimeter of Sector Strip (Annular Sector)",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A curved strip is formed by removing a smaller sector of radius \\(8\\text{ cm}\\) from a larger sector of radius \\(12\\text{ cm}\\), both with angle \\(150^\\circ\\). Calculate the total perimeter of this strip to 1 decimal place.",
+                svgKey: "q3",
+                rawOptions: [
+                    { val: "\\(60.4\\text{ cm}\\)", isCorrect: true },
+                    { val: "\\(52.4\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(68.4\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(44.4\\text{ cm}\\)", isCorrect: false }
+                ],
+                tip: "1. Outer arc length \\(= \\frac{150}{360} \\times 2\\pi(12) = 10\\pi \\approx 31.42\\text{ cm}\\).<br>2. Inner arc length \\(= \\frac{150}{360} \\times 2\\pi(8) = \\frac{20\pi}{3} \\approx 20.94\\text{ cm}\\).<br>3. Two straight end edges \\(= (12 - 8) + (12 - 8) = 8\\text{ cm}\\).<br>4. Total Perimeter \\(= 31.42 + 20.94 + 8 = 60.36 \\approx 60.4\\text{ cm}\\)."
+            },
+            {
+                id: 4,
+                topic: "Similar Shapes Area Scale Factors",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "Shape \\(A\\) and Shape \\(B\\) are mathematically similar. The perimeter of Shape \\(A\\) is \\(18\\text{ cm}\\) and the perimeter of Shape \\(B\\) is \\(30\\text{ cm}\\). Given that the area of Shape \\(A\\) is \\(36\\text{ cm}^2\\), calculate the area of Shape \\(B\\).",
+                svgKey: "q4",
+                rawOptions: [
+                    { val: "\\(100\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\(60\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(90\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(120\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Length scale factor \\(k = \\frac{\\text{Perimeter}_B}{\\text{Perimeter}_A} = \\frac{30}{18} = \\frac{5}{3}\\).<br>2. Area scale factor \\(k^2 = \\left(\\frac{5}{3}\\right)^2 = \\frac{25}{9}\\).<br>3. Area of Shape \\(B = 36 \\times \\frac{25}{9} = 4 \\times 25 = 100\\text{ cm}^2\\)."
+            },
+            {
+                id: 5,
+                topic: "Rhombus Area with Trigonometry",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A rhombus has side length \\(10\\text{ cm}\\) and one of its interior angles is \\(60^\\circ\\). Calculate the exact area of the rhombus.",
+                svgKey: "q5",
+                rawOptions: [
+                    { val: "\\(50\\sqrt{3}\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\(100\\sqrt{3}\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(50\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(25\\sqrt{3}\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. A rhombus can be split into two congruent triangles with sides \\(10\\text{ cm}\\), \\(10\\text{ cm}\\) and included angle \\(60^\\circ\\).<br>2. Area of 1 triangle \\(= \\frac{1}{2} a b \\sin C = \\frac{1}{2} \\times 10 \\times 10 \\times \\sin(60^\\circ) = 50 \\times \\frac{\\sqrt{3}}{2} = 25\\sqrt{3}\\).<br>3. Total Rhombus Area \\(= 2 \\times 25\\sqrt{3} = 50\\sqrt{3}\\text{ cm}^2\\)."
+            },
+            {
+                id: 6,
+                topic: "Running Track Compound Perimeter & Area",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A athletics track consists of a central rectangle of length \\(x\\text{ m}\\) and width \\(2r\\text{ m}\\), with semi-circles of radius \\(r = 35\\text{ m}\\) at opposite ends. Given that the total track perimeter is \\(400\\text{ m}\\), calculate the area of the central rectangle. (Use \\(\\pi = \\frac{22}{7}\\)).",
+                svgKey: "q6",
+                rawOptions: [
+                    { val: "\\(6300\\text{ m}^2\\)", isCorrect: true },
+                    { val: "\\(5400\\text{ m}^2\\)", isCorrect: false },
+                    { val: "\\(7200\\text{ m}^2\\)", isCorrect: false },
+                    { val: "\\(4900\\text{ m}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Two semi-circular ends form 1 full circle of radius \\(r = 35\\text{ m}\\).<br>2. Circular ends perimeter \\(= 2\\pi r = 2 \\times \\frac{22}{7} \\times 35 = 220\\text{ m}\\).<br>3. Remaining straight sides \\(= 400 - 220 = 180\\text{ m} \\implies 2x = 180 \\implies x = 90\\text{ m}\\).<br>4. Rectangle width \\(= 2r = 70\\text{ m}\\). Area \\(= 90 \\times 70 = 6300\\text{ m}^2\\)."
+            },
+            {
+                id: 7,
+                topic: "Regular Hexagon & Inscribed Circle Shaded Region",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A regular hexagon has side length \\(12\\text{ cm}\\). A circle is inscribed inside touching all six sides. Calculate the area of the region outside the circle but inside the hexagon to 1 decimal place.",
+                svgKey: "q7",
+                rawOptions: [
+                    { val: "\\(34.8\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\(42.6\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(28.4\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(51.2\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Hexagon consists of 6 equilateral triangles of side \\(12\\text{ cm}\\).<br>2. Area of hexagon \\(= 6 \\times \\left(\\frac{1}{2} \\times 12 \\times 12 \\times \\sin 60^\\circ\\right) = 216\\sqrt{3} \\approx 374.12\\text{ cm}^2\\).<br>3. Radius of inscribed circle \\(= h = 12 \\sin 60^\\circ = 6\\sqrt{3}\\text{ cm}\\).<br>4. Area of circle \\(= \\pi (6\\sqrt{3})^2 = 108\\pi \\approx 339.29\\text{ cm}^2\\).<br>5. Shaded area \\(= 374.12 - 339.29 = 34.8\\text{ cm}^2\\)."
+            },
+            {
+                id: 8,
+                topic: "Algebraic Area Comparison Equations",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A right-angled triangle has base \\((2x + 6)\\text{ cm}\\) and height \\((x - 2)\\text{ cm}\\). A square has side length \\((x + 1)\\text{ cm}\\). Given that the area of the square is \\(15\\text{ cm}^2\\) greater than the area of the triangle, calculate the value of \\(x\\).",
+                svgKey: "q8",
+                rawOptions: [
+                    { val: "\\(x = 8\\)", isCorrect: true },
+                    { val: "\\(x = 6\\)", isCorrect: false },
+                    { val: "\\(x = 10\\)", isCorrect: false },
+                    { val: "\\(x = 7\\)", isCorrect: false }
+                ],
+                tip: "1. Area of triangle \\(= \\frac{1}{2}(2x + 6)(x - 2) = (x + 3)(x - 2) = x^2 + x - 6\\).<br>2. Area of square \\(= (x + 1)^2 = x^2 + 2x + 1\\).<br>3. Given: \\(\\text{Area}_S = \\text{Area}_T + 15 \\implies x^2 + 2x + 1 = (x^2 + x - 6) + 15\\).<br>4. Simplify: \\(x^2 + 2x + 1 = x^2 + x + 9 \\implies 2x + 1 = x + 9 \\implies x = 8\\)."
+            },
+            {
+                id: 9,
+                topic: "Combined Sector and Right Triangle Badge Perimeter",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A badge consists of a right-angled triangle \\(ABC\\) (where \\(\\angle B = 90^\\circ\\), \\(AB = 9\\text{ cm}\\), \\(BC = 12\\text{ cm}\\)) attached to a circular sector \\(ACD\\) centered at \\(A\\) with radius \\(AC\\) and angle \\(120^\\circ\\). Calculate the total perimeter of the badge to 1 decimal place.",
+                svgKey: "q9",
+                rawOptions: [
+                    { val: "\\(67.4\\text{ cm}\\)", isCorrect: true },
+                    { val: "\\(52.4\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(72.4\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(61.4\\text{ cm}\\)", isCorrect: false }
+                ],
+                tip: "1. By Pythagoras: \\(AC = \\sqrt{9^2 + 12^2} = \\sqrt{225} = 15\\text{ cm}\\).<br>2. Sector arc length \\(CD = \\frac{120}{360} \\times 2\\pi(15) = 10\\pi \\approx 31.42\\text{ cm}\\).<br>3. Total outer boundary perimeter \\(= AB + BC + \\text{Arc } CD + AD = 9 + 12 + 31.42 + 15 = 67.42 \\approx 67.4\\text{ cm}\\)."
+            },
+            {
+                id: 10,
+                topic: "Optimization & Combined Area of Shapes",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A wire of length \\(48\\text{ cm}\\) is cut into two equal pieces of \\(24\\text{ cm}\\). One piece is bent into a square of side \\(x\\text{ cm}\\), and the other into a rectangle with length \\(2y\\text{ cm}\\) and width \\(y\\text{ cm}\\). Calculate the total combined area of both shapes.",
+                svgKey: "q10",
+                rawOptions: [
+                    { val: "\\(68\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\(64\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(72\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(80\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Square perimeter \\(= 4x = 24 \\implies x = 6\\text{ cm}\\). Area of square \\(= 6^2 = 36\\text{ cm}^2\\).<br>2. Rectangle perimeter \\(= 2(2y + y) = 6y = 24 \\implies y = 4\\text{ cm}\\).<br>3. Rectangle dimensions: length \\(= 8\\text{ cm}\\), width \\(= 4\\text{ cm}\\). Area of rectangle \\(= 8 \\times 4 = 32\\text{ cm}^2\\).<br>4. Total Combined Area \\(= 36 + 32 = 68\\text{ cm}^2\\)."
+            }
+        ];
+
+        let timerInterval = null;
+        let timeRemaining = 900; // 15 minutes = 900 seconds
+        let hasSubmitted = false;
+        let answers = Array(questions.length).fill(null);
+        let flaggedQuestions = Array(questions.length).fill(false);
+        let examStartTime = null;
+        let examEndTime = null;
+
+        const timerBox = document.getElementById("timer-box");
+        const timerText = document.getElementById("timer-text");
+        const timerIcon = document.getElementById("timer-icon");
+        const answeredBadge = document.getElementById("answered-badge");
+        const examProgressBar = document.getElementById("exam-progress-bar");
+        const navigatorGrid = document.getElementById("navigator-grid");
+        const toggleBoundariesBtn = document.getElementById("toggle-boundaries-btn");
+        const boundariesTable = document.getElementById("boundaries-table");
+        const boundariesIcon = document.getElementById("boundaries-icon");
+        const questionsListContainer = document.getElementById("questions-list-container");
+        const submitActionBanner = document.getElementById("submit-action-banner");
+        const submitExamBtn = document.getElementById("submit-exam-btn");
+        const resultsScreen = document.getElementById("results-screen");
+        const retakeTestBtn = document.getElementById("retake-test-btn");
+        const confirmationModal = document.getElementById("confirmation-modal");
+        const modalCancelBtn = document.getElementById("modal-cancel-btn");
+        const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+
+        function shuffleAndPrepareQuestions() {
+            const keys = ["A", "B", "C", "D"];
+            questions.forEach(q => {
+                let shuffled = [...q.rawOptions];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                q.options = [];
+                shuffled.forEach((opt, idx) => {
+                    const currentKey = keys[idx];
+                    q.options.push({
+                        key: currentKey,
+                        val: opt.val
+                    });
+                    if (opt.isCorrect) {
+                        q.correct = currentKey;
+                    }
+                });
+            });
+        }
+
+        function triggerMathTypeset() {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch((err) => console.log("MathJax error:", err));
+            }
+        }
+
+        // Official Grade Boundaries Mapping:
+        // <15%=U, 15-20%=1, 20-30%=2, 30-40%=3, 40-50%=4, 50-55%=5, 55-65%=6, 65-75%=7, 75-80%=8, >80%=9
+        function mapPercentageToGrade(pct) {
+            if (pct < 15) return { grade: "U", badgeClass: "from-slate-700 to-slate-800 border-slate-600" };
+            if (pct < 20) return { grade: "1", badgeClass: "from-red-600 to-rose-700 border-red-500" };
+            if (pct < 30) return { grade: "2", badgeClass: "from-orange-600 to-amber-700 border-orange-500" };
+            if (pct < 40) return { grade: "3", badgeClass: "from-amber-600 to-yellow-600 border-amber-500" };
+            if (pct < 50) return { grade: "4", badgeClass: "from-emerald-600 to-teal-600 border-emerald-500" };
+            if (pct < 55) return { grade: "5", badgeClass: "from-emerald-700 to-green-700 border-emerald-600" };
+            if (pct < 65) return { grade: "6", badgeClass: "from-teal-600 to-cyan-700 border-teal-500" };
+            if (pct < 75) return { grade: "7", badgeClass: "from-blue-600 to-indigo-700 border-blue-500" };
+            if (pct < 80) return { grade: "8", badgeClass: "from-indigo-600 to-violet-700 border-indigo-500" };
+            return { grade: "9", badgeClass: "from-purple-600 to-fuchsia-700 border-purple-500" };
+        }
+
+        function startCountdown() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                if (timeRemaining <= 0) {
+                    timeRemaining = 0;
+                    clearInterval(timerInterval);
+                    calculateGradesAndDisplay();
+                }
+
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                timerText.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                if (timeRemaining <= 60 && !hasSubmitted) {
+                    timerBox.className = "flex items-center space-x-2 bg-red-900/80 border border-red-500 px-4 py-2 rounded-xl transition-all duration-300 animate-pulse";
+                    timerText.className = "font-mono font-bold text-sm md:text-lg text-red-200";
+                    timerIcon.className = "fa-regular fa-clock text-red-300 text-sm md:text-lg";
+                }
+            }, 1000);
+        }
+
+        function initializeNavigator() {
+            navigatorGrid.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.id = `nav-btn-${idx}`;
+                btn.type = "button";
+                btn.onclick = () => scrollToQuestion(idx);
+                btn.className = "w-full py-2 rounded-xl font-extrabold text-xs transition-all border flex flex-col items-center justify-center bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200";
+                btn.innerHTML = `<span>Q${q.id}</span>`;
+                navigatorGrid.appendChild(btn);
+            });
+            updateNavigatorStyles();
+        }
+
+        function scrollToQuestion(questionIdx) {
+            const card = document.getElementById(`question-card-${questionIdx}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function renderAllQuestions() {
+            questionsListContainer.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const card = document.createElement("div");
+                card.id = `question-card-${idx}`;
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300";
+
+                const calcBadge = q.calculator 
+                    ? `<span class="bg-blue-50 text-blue-700 border border-blue-200 font-extrabold text-[10px] px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-calculator text-[10px]"></i> Calculator</span>`
+                    : `<span class="bg-amber-50 text-amber-700 border border-amber-200 font-extrabold text-[10px] px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-ban text-[10px]"></i> Non-Calculator</span>`;
+
+                card.innerHTML = `
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-slate-800 text-white font-black text-xs px-2.5 py-1 rounded-lg">QUESTION ${q.id} OF 10</span>
+                            ${calcBadge}
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">1 Mark</span>
+                            <button type="button" onclick="toggleFlag(${idx})" class="text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-1.5 text-xs font-bold">
+                                <i class="${flaggedQuestions[idx] ? 'fa-solid text-amber-500' : 'fa-regular'} fa-flag text-xs" id="flag-icon-${idx}"></i> 
+                                <span id="flag-text-${idx}" class="${flaggedQuestions[idx] ? 'text-amber-500' : ''}">${flaggedQuestions[idx] ? 'Flagged' : 'Flag Question'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-6 md:p-8 space-y-6">
+                        <!-- SVG Diagram Container -->
+                        <div class="my-2">
+                            ${svgDiagrams[q.svgKey] || ''}
+                        </div>
+
+                        <!-- Full-width single straight-line question box -->
+                        <div class="w-full custom-scrollbar overflow-x-auto">
+                            <div class="straight-line-question bg-emerald-50/80 border border-emerald-200/80 p-3.5 px-4 rounded-xl text-emerald-950 font-semibold text-sm md:text-base shadow-xs">
+                                ${q.text}
+                            </div>
+                        </div>
+
+                        <!-- Multiple Choice Options Container -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="options-container-${idx}">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Worked Solution Box (Visible after submission) -->
+                        <div id="worked-solution-${idx}" class="hidden bg-emerald-50/50 rounded-xl p-4 border border-emerald-100/60 flex gap-2.5 text-xs text-slate-700 font-medium">
+                            <span class="text-emerald-600 text-lg"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <div>
+                                <h5 class="font-bold text-emerald-900 uppercase tracking-wide mb-0.5 text-[10px]">Examiner Strategy & Worked Solution:</h5>
+                                <p class="leading-relaxed">${q.tip}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                questionsListContainer.appendChild(card);
+                renderQuestionOptions(idx);
+            });
+
+            updateGlobalProgress();
+            triggerMathTypeset();
+        }
+
+        function renderQuestionOptions(questionIdx) {
+            const container = document.getElementById(`options-container-${questionIdx}`);
+            if (!container) return;
+            container.innerHTML = "";
+
+            const q = questions[questionIdx];
+            const selectedKey = answers[questionIdx];
+
+            q.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.disabled = hasSubmitted;
+
+                let baseClasses = "w-full p-4 rounded-xl border text-left font-medium transition-all flex items-center justify-between group ";
+
+                if (!hasSubmitted) {
+                    if (selectedKey === opt.key) {
+                        baseClasses += "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20 text-emerald-900 font-bold";
+                    } else {
+                        baseClasses += "bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50";
+                    }
+                } else {
+                    if (opt.key === q.correct) {
+                        baseClasses += "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-500/20";
+                    } else if (selectedKey === opt.key && selectedKey !== q.correct) {
+                        baseClasses += "bg-rose-50 border-rose-500 text-rose-900 font-bold";
+                    } else {
+                        baseClasses += "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.onclick = () => selectOption(questionIdx, opt.key);
+
+                let badgeClass = "w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ";
+                if (!hasSubmitted) {
+                    badgeClass += selectedKey === opt.key ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-500 group-hover:bg-slate-200";
+                } else {
+                    if (opt.key === q.correct) {
+                        badgeClass += "bg-emerald-500 text-white";
+                    } else if (selectedKey === opt.key && selectedKey !== q.correct) {
+                        badgeClass += "bg-rose-500 text-white";
+                    } else {
+                        badgeClass += "bg-slate-200 text-slate-400";
+                    }
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="${badgeClass}">${opt.key}</span>
+                        <span class="text-sm md:text-base">${opt.val}</span>
+                    </div>
+                    ${hasSubmitted && opt.key === q.correct ? '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>' : ''}
+                    ${hasSubmitted && selectedKey === opt.key && selectedKey !== q.correct ? '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg"></i>' : ''}
+                `;
+
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(questionIdx, key) {
+            if (hasSubmitted) return;
+            answers[questionIdx] = key;
+            renderQuestionOptions(questionIdx);
+            updateNavigatorStyles();
+            updateGlobalProgress();
+            triggerMathTypeset();
+        }
+
+        function toggleFlag(questionIdx) {
+            flaggedQuestions[questionIdx] = !flaggedQuestions[questionIdx];
+            
+            const flagIcon = document.getElementById(`flag-icon-${questionIdx}`);
+            const flagText = document.getElementById(`flag-text-${questionIdx}`);
+
+            if (flaggedQuestions[questionIdx]) {
+                flagIcon.className = "fa-solid fa-flag text-amber-500 text-xs";
+                flagText.className = "text-amber-500";
+                flagText.textContent = "Flagged";
+            } else {
+                flagIcon.className = "fa-regular fa-flag text-xs";
+                flagText.className = "";
+                flagText.textContent = "Flag Question";
+            }
+
+            updateNavigatorStyles();
+        }
+
+        function updateGlobalProgress() {
+            const answeredCount = answers.filter(a => a !== null).length;
+            answeredBadge.textContent = `${answeredCount} / ${questions.length} Done`;
+            const pct = (answeredCount / questions.length) * 100;
+            examProgressBar.style.width = `${pct}%`;
+        }
+
+        function updateNavigatorStyles() {
+            if (hasSubmitted) return;
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const isAnswered = answers[idx] !== null;
+                const isFlagged = flaggedQuestions[idx];
+
+                let btnClass = "w-full py-2 rounded-xl font-extrabold text-xs transition-all border flex flex-col items-center justify-center ";
+
+                if (isFlagged) {
+                    btnClass += "bg-amber-400 border-amber-500 text-slate-900";
+                } else if (isAnswered) {
+                    btnClass += "bg-emerald-600 border-emerald-700 text-white";
+                } else {
+                    btnClass += "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200";
+                }
+
+                btn.className = btnClass;
+            });
+        }
+
+        function calculateGradesAndDisplay() {
+            clearInterval(timerInterval);
+            examEndTime = new Date();
+            hasSubmitted = true;
+            
+            let totalMarksEarned = 0;
+            let questionsCorrectCount = 0;
+
+            const subtopics = {
+                noncalc: { earned: 0, max: 0 },
+                calc: { earned: 0, max: 0 }
+            };
+
+            questions.forEach((q, idx) => {
+                const ans = answers[idx];
+                const isCorrect = ans === q.correct;
+
+                if (isCorrect) {
+                    totalMarksEarned += 1;
+                    questionsCorrectCount++;
+                }
+
+                if (!q.calculator) {
+                    if (isCorrect) subtopics.noncalc.earned += 1;
+                    subtopics.noncalc.max += 1;
+                } else {
+                    if (isCorrect) subtopics.calc.earned += 1;
+                    subtopics.calc.max += 1;
+                }
+            });
+
+            const totalMaxMarks = questions.length;
+            const percentage = Math.round((totalMarksEarned / totalMaxMarks) * 100);
+            const performanceDetails = mapPercentageToGrade(percentage);
+
+            const timeDiffSecs = Math.round((examEndTime - examStartTime) / 1000);
+            const minutesTaken = Math.floor(timeDiffSecs / 60);
+            const secondsTaken = timeDiffSecs % 60;
+            const timeTakenStr = `${minutesTaken}m ${secondsTaken}s`;
+
+            // Display results details
+            document.getElementById("final-marks-display").textContent = `${totalMarksEarned}/${totalMaxMarks}`;
+            document.getElementById("final-percentage-display").textContent = `${percentage}%`;
+            
+            const gradeBadge = document.getElementById("grade-badge");
+            gradeBadge.textContent = `GRADE ${performanceDetails.grade}`;
+            gradeBadge.className = `px-5 py-1.5 bg-gradient-to-r ${performanceDetails.badgeClass} text-white font-black text-xl rounded-xl shadow-md flex items-center justify-center min-w-[100px] tracking-wide border`;
+
+            document.getElementById("cert-exam-date").textContent = new Date().toLocaleDateString('en-GB', {
+                day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            document.getElementById("stat-correct-count").textContent = `${questionsCorrectCount} / ${questions.length}`;
+            document.getElementById("stat-time-taken").textContent = timeTakenStr;
+
+            const noncalcPct = subtopics.noncalc.max > 0 ? Math.round((subtopics.noncalc.earned / subtopics.noncalc.max) * 100) : 0;
+            const calcPct = subtopics.calc.max > 0 ? Math.round((subtopics.calc.earned / subtopics.calc.max) * 100) : 0;
+            document.getElementById("stat-sub-noncalc").textContent = `${noncalcPct}%`;
+            document.getElementById("stat-sub-calc").textContent = `${calcPct}%`;
+
+            // Compile qualitative examiner feedback
+            compileExaminerReport(percentage, performanceDetails.grade, subtopics);
+
+            // Hide action submit bar and show results
+            submitActionBanner.classList.add("hidden");
+            resultsScreen.classList.remove("hidden");
+
+            // Redraw options inside the inline questions list to show correct/incorrect markers and worked solutions
+            questions.forEach((_, idx) => {
+                renderQuestionOptions(idx);
+                document.getElementById(`worked-solution-${idx}`).classList.remove("hidden");
+            });
+
+            // Adjust navigation grid items
+            updateNavigatorStylesForResults();
+
+            // Trigger MathJax re-typesetting for final solutions view
+            triggerMathTypeset();
+
+            // Auto scroll to results overview card smoothly
+            resultsScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function compileExaminerReport(percentage, grade, subtopics) {
+            const summaryTextElement = document.getElementById("examiner-summary-text");
+            const strengthsList = document.getElementById("examiner-strengths-list");
+            const improvementsList = document.getElementById("examiner-improvements-list");
+
+            strengthsList.innerHTML = "";
+            improvementsList.innerHTML = "";
+
+            let summary = "";
+            let strengths = [];
+            let improvements = [];
+
+            if (grade === "9") {
+                summary = `Outstanding performance! Scoring ${percentage}% demonstrates top-tier mastery in 2D area algebraic proofs, sector arc perimeters, and trigonometric rhombus calculations.`;
+            } else if (["8", "7"].includes(grade)) {
+                summary = `Excellent result! Achieving Grade ${grade} reflects strong geometric reasoning across composite circles, similar shape scale factors, and algebraic trapeziums.`;
+            } else if (["6", "5"].includes(grade)) {
+                summary = `A solid pass! Achieving Grade ${grade} demonstrates good core knowledge of standard area formulas, though algebraic quadratics and sector strip perimeters require extra practice.`;
+            } else if (grade === "4") {
+                summary = `You achieved a Grade 4 pass! You can solve basic polygon areas but struggle when composite shapes involve exact \\(\\pi\\) perimeter expressions or area scale factors (\\(k^2\\)).`;
+            } else if (["3", "2", "1"].includes(grade)) {
+                summary = `Your result indicates key gaps in 2D perimeter and area rules. Focus on mastering core formulas: trapezium \\(\\frac{1}{2}(a+b)h\\), circle \\(\\pi r^2\\), and circumference \\(2\\pi r\\).`;
+            } else {
+                summary = `You found this Higher Tier paper challenging. Ensure you confidently learn basic area and perimeter equations before attempting multi-step algebraic geometry.`;
+            }
+
+            const noncalcPct = subtopics.noncalc.max > 0 ? (subtopics.noncalc.earned / subtopics.noncalc.max) * 100 : 0;
+            const calcPct = subtopics.calc.max > 0 ? (subtopics.calc.earned / subtopics.calc.max) * 100 : 0;
+
+            if (noncalcPct >= 60) {
+                strengths.push("<strong>Algebraic Area Equations:</strong> Excellent ability to form and solve quadratic equations derived from trapezium and triangle dimensions.");
+            }
+            if (calcPct >= 75) {
+                strengths.push("<strong>Sector & Circle Geometry:</strong> High accuracy when calculating sector arc lengths, badge perimeters, and inscribed circle shaded areas.");
+            }
+            if (noncalcPct === 100 && calcPct === 100) {
+                strengths.push("<strong>Flawless Geometric Reasoning:</strong> Full marks on all 10 Higher Tier 2D Area & Perimeter problems!");
+            }
+
+            if (strengths.length === 0) {
+                strengths.push("<strong>Exam Completion:</strong> Successfully attempted all 10 questions under timed examination conditions.");
+            }
+
+            if (noncalcPct < 60) {
+                improvements.push("<strong>Similar Shapes Scale Factors:</strong> Remember that if length scale factor is \\(k = \\frac{P_B}{P_A}\\), area scale factor is \\(k^2 = \\left(\\frac{P_B}{P_A}\\right)^2\\).");
+            }
+            if (calcPct < 75) {
+                improvements.push("<strong>Sector Perimeters:</strong> Always remember to add the straight radius edges when finding the complete perimeter of sector-based shapes.");
+            }
+            if (percentage < 60) {
+                improvements.push("<strong>Exact Trigonometric Areas:</strong> Remember that rhombus area can be calculated using \\(ab\\sin(C)\\) or by splitting the shape into two triangles.");
+            }
+
+            if (improvements.length === 0) {
+                improvements.push("<strong>Ready for A-Level Geometry:</strong> Fantastic mastery! Ready for 3D mensuration, calculus optimization, and vector proofs.");
+            }
+
+            summaryTextElement.innerHTML = summary;
+            strengths.forEach(s => {
+                const li = document.createElement("li");
+                li.innerHTML = s;
+                strengthsList.appendChild(li);
+            });
+            improvements.forEach(i => {
+                const li = document.createElement("li");
+                li.innerHTML = i;
+                improvementsList.appendChild(li);
+            });
+
+            triggerMathTypeset();
+        }
+
+        function updateNavigatorStylesForResults() {
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const ans = answers[idx];
+                const isCorrect = ans === q.correct;
+
+                let btnClass = "w-full py-2 rounded-xl font-extrabold text-[10px] transition-all border flex flex-col items-center justify-center gap-0.5 ";
+
+                if (isCorrect) {
+                    btnClass += "bg-emerald-500 border-emerald-600 text-white";
+                    btn.innerHTML = `<span>Q${q.id}</span><span class="text-[8px] font-bold"><i class="fa-solid fa-check"></i> Correct</span>`;
+                } else {
+                    btnClass += "bg-red-500 border-red-600 text-white";
+                    btn.innerHTML = `<span>Q${q.id}</span><span class="text-[8px] font-bold"><i class="fa-solid fa-xmark"></i> Wrong</span>`;
+                }
+
+                btn.className = btnClass;
+            });
+        }
+
+        submitExamBtn.addEventListener("click", () => {
+            const answeredCount = answers.filter(a => a !== null).length;
+            const modalMessage = document.getElementById("modal-message");
+            if (answeredCount < questions.length) {
+                modalMessage.textContent = `You have only answered ${answeredCount} out of 10 questions. Are you sure you want to finalize your exam now?`;
+            } else {
+                modalMessage.textContent = "You have answered all 10 questions! Submitting now will finalize your grade according to official GCSE boundaries.";
+            }
+            confirmationModal.classList.remove("hidden");
+        });
+
+        modalCancelBtn.addEventListener("click", () => {
+            confirmationModal.classList.add("hidden");
+        });
+
+        modalConfirmBtn.addEventListener("click", () => {
+            confirmationModal.classList.add("hidden");
+            calculateGradesAndDisplay();
+        });
+
+        toggleBoundariesBtn.addEventListener("click", () => {
+            boundariesTable.classList.toggle("hidden");
+            boundariesIcon.classList.toggle("rotate-180");
+        });
+
+        retakeTestBtn.addEventListener("click", () => {
+            answers = Array(questions.length).fill(null);
+            flaggedQuestions = Array(questions.length).fill(false);
+            timeRemaining = 900;
+            hasSubmitted = false;
+
+            resultsScreen.classList.add("hidden");
+            submitActionBanner.classList.remove("hidden");
+
+            timerBox.className = "flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300";
+            timerText.className = "font-mono font-bold text-sm md:text-lg text-emerald-400";
+            timerIcon.className = "fa-regular fa-clock text-emerald-400 text-sm md:text-lg";
+
+            examStartTime = new Date();
+            shuffleAndPrepareQuestions();
+            initializeNavigator();
+            renderAllQuestions();
+            startCountdown();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initialization on window load
+        window.onload = function() {
+            examStartTime = new Date();
+            shuffleAndPrepareQuestions();
+            initializeNavigator();
+            renderAllQuestions();
+            startCountdown();
+            triggerMathTypeset();
+        };
+    </script>
+</body>
+</html>
